@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .completed { text-decoration: line-through; color: #6c757d; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <h2 class="text-center mb-4">Task Manager</h2>
+                
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <form id="taskForm" class="input-group">
+                            <input type="text" id="taskInput" class="form-control" placeholder="What needs to be done?" required>
+                            <button type="submit" class="btn btn-primary">Add Task</button>
+                        </form>
+                    </div>
+                </div>
+
+                <ul id="taskList" class="list-group shadow-sm">
+                    </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const taskForm = document.getElementById('taskForm');
+        const taskInput = document.getElementById('taskInput');
+        const taskList = document.getElementById('taskList');
+
+        // Load tasks from localStorage on startup
+        let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+
+        function renderTasks() {
+            taskList.innerHTML = '';
+            tasks.forEach((task, index) => {
+                const li = document.createElement('li');
+                li.className = `list-group-item d-flex justify-content-between align-items-center ${task.completed ? 'bg-light' : ''}`;
+                
+                li.innerHTML = `
+                    <div>
+                        <input type="checkbox" class="form-check-input me-2" ${task.completed ? 'checked' : ''} onchange="toggleTask(${index})">
+                        <span class="${task.completed ? 'completed' : ''}">${task.text}</span>
+                    </div>
+                    <button class="btn btn-outline-danger btn-sm" onclick="deleteTask(${index})">
+                        &times;
+                    </button>
+                `;
+                taskList.appendChild(li);
+            });
+            // Save to "SQL-like" local storage
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+        }
+
+        // CREATE
+        taskForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            tasks.push({ text: taskInput.value, completed: false });
+            taskInput.value = '';
+            renderTasks();
+        });
+
+        // UPDATE (Toggle status)
+        window.toggleTask = (index) => {
+            tasks[index].completed = !tasks[index].completed;
+            renderTasks();
+        };
+
+        // DELETE
+        window.deleteTask = (index) => {
+            tasks.splice(index, 1);
+            renderTasks();
+        };
+
+        // Initial render
+        renderTasks();
+    </script>
+
+</body>
+</html>
