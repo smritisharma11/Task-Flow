@@ -1,22 +1,19 @@
-# TaskFlow 📝
+# Task Management App 📝
 
-A streamlined, web-based Task Management application designed for efficiency and ease of use. This project demonstrates full **CRUD** (Create, Read, Update, Delete) functionality with a responsive frontend and a structured data backend.
+A lightweight, web-based task tracker built with a focus on simplicity and local data persistence. This application allows users to manage their daily to-do lists through a clean, responsive interface.
 
 ## 🚀 Features
 
-* **Create Tasks:** Quickly add new items to your to-do list.
-* **Persistent Storage:** Utilizing a SQL-based backend to ensure your tasks are saved securely.
-* **Responsive UI:** Built with **Bootstrap** for a clean, mobile-friendly experience.
-* **Full CRUD:** Edit, complete, or delete tasks with instant interface updates.
+* **Task Creation:** Easily add new tasks via the intuitive input form.
+* **Persistent Storage:** Uses `localStorage` to save your tasks directly in the browser, so your data remains even after refreshing the page.
+* **Task Management:** * **Toggle Completion:** Mark tasks as done with a strike-through effect.
+    * **Delete:** Remove individual tasks instantly.
+* **Responsive UI:** Styled with **Bootstrap 5** for a professional look across desktop and mobile devices.
 
 ## 🛠️ Tech Stack
 
-* **Frontend:** HTML5, CSS3, Bootstrap 5
-* **Logic:** Vanilla JavaScript (ES6+)
-* **Backend/Database:** SQL (SQLite/PostgreSQL) & Node.js
+* **HTML5:** Structure and semantic layout.
+* **CSS3 (Bootstrap 5):** Responsive styling and component design.
+* **JavaScript (ES6+):** Dynamic DOM manipulation and CRUD logic.
+* **Browser API:** `localStorage` for data persistence.
 
-## 📦 Installation
-
-1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/your-username/taskflow.git](https://github.com/your-username/taskflow.git)
